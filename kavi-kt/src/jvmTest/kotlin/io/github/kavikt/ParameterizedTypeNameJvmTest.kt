@@ -32,11 +32,24 @@ import org.junit.Test
 
 @Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN") // Explicitly testing Java classes.
 class ParameterizedTypeNameJvmTest {
+
+  // kmp: moved to ParameterizedTypeNameTest.kt: classNamePlusParameter
+
+  // kmp: moved to ParameterizedTypeNameTest.kt: classNamePlusTwoParameters
+
+  // kmp: moved to ParameterizedTypeNameTest.kt: classNamePlusTypeVariableParameter
+
+  // kmp: moved to ParameterizedTypeNameTestJvmNative.kt: kClassPlusParameter
+
+  // kmp: moved to ParameterizedTypeNameTestJvmNative.kt: kClassPlusTwoParameters
+
   @Test
   fun classPlusParameter() {
     val typeName = java.util.List::class.java.plusParameter(java.lang.String::class.java)
     assertThat(typeName.toString()).isEqualTo("java.util.List<java.lang.String>")
   }
+
+  // kmp: moved to ParameterizedTypeNameTestJvmNative.kt: primitiveArray
 
   @Test
   fun arrayPlusPrimitiveParameter() {
@@ -137,6 +150,12 @@ class ParameterizedTypeNameJvmTest {
 
   private fun <Param : Closeable> withNullableParam(): Param? =
     throw NotImplementedError("for testing purposes")
+
+  // kmp: moved to ParameterizedTypeNameTest.kt: annotatedLambdaTypeParameter
+
+  // kmp: moved to ParameterizedTypeNameTestJvmNative.kt: equalsAndHashCode
+
+  // kmp: moved to ParameterizedTypeNameTestJvmNative.kt: equalsAndHashCodeIgnoreTags
 
   // https://github.com/square/kotlinpoet/issues/1914
   @Test

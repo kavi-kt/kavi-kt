@@ -66,7 +66,13 @@ class ParameterizedTypeNameTest {
 
   // kmp: this test was extracted: copyingTypeArguments
 
+  // kmp: this test was extracted: kTypeOutProjection
+
+  // kmp: this test was extracted: kTypeInProjection
+
   // kmp: this test was extracted: kTypeInvariantNullableProjection
+
+  // kmp: this test was extracted: kTypeStarProjection
 
   // kmp: this test was extracted: kTypeMultiVariantProjection
 

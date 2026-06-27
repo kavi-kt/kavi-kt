@@ -269,6 +269,16 @@ class JvmAnnotationsTest {
       .hasMessage("Can't apply @JvmStatic to a constructor!")
   }
 
+  // kmp: moved to JvmAnnotationsJvmTest.kt: throwsFunction
+
+  // kmp: moved to JvmAnnotationsJvmTest.kt: throwsFunctionCustomException
+
+  // kmp: moved to JvmAnnotationsJvmTest.kt: throwsPrimaryConstructor
+
+  // kmp: moved to JvmAnnotationsJvmTest.kt: throwsGetter
+
+  // kmp: moved to JvmAnnotationsJvmTest.kt: throwsSetter
+
   @Test
   fun jvmOverloadsFunction() {
     val file =

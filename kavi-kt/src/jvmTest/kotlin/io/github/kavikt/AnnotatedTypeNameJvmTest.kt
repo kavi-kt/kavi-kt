@@ -27,6 +27,10 @@ class AnnotatedTypeNameJvmTest {
 
   annotation class NeverNull
 
+  // kmp: moved to AnnotatedTypeNameTest.kt: annotated
+
+  // kmp: moved to AnnotatedTypeNameTest.kt: annotatedType
+
   @Test
   fun annotatedTwice() {
     val expected = "@$NN @java.lang.Override kotlin.String"
@@ -68,6 +72,16 @@ class AnnotatedTypeNameJvmTest {
   // https://github.com/square/javapoet/issues/431
   // @Target(ElementType.TYPE_USE) requires Java 1.8
   annotation class TypeUseAnnotation
+
+  // kmp: moved to AnnotatedTypeNameTest.kt: annotatedParameterizedType
+
+  // kmp: moved to AnnotatedTypeNameTest.kt: annotatedArgumentOfParameterizedType
+
+  // kmp: moved to AnnotatedTypeNameTest.kt: annotatedWildcardTypeNameWithSuper
+
+  // kmp: moved to AnnotatedTypeNameTest.kt: annotatedWildcardTypeNameWithExtends
+
+  // kmp: moved to AnnotatedTypeNameTest.kt: annotatedEquivalence
 
   // https://github.com/square/javapoet/issues/431
   @Ignore

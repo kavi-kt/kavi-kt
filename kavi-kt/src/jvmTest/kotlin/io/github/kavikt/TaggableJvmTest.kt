@@ -58,6 +58,12 @@ class TaggableJvmTest {
     assertThat(taggable.tag(String::class)).isEqualTo("test")
   }
 
+  // kmp: moved to TaggableTest.kt: builderShouldMakeDefensiveCopy
+
+  // kmp: moved to TaggableTest.kt: missingShouldBeNull
+
+  // kmp: moved to TaggableTest.kt: kclassParamFlow
+
   @Test
   fun javaClassParamFlow() {
     for (builder in builders()) {
