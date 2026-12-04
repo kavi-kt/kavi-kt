@@ -98,12 +98,12 @@ class AnnotationSpecJvmTest {
         |  f = 11.1,
         |  j = AnnotationSpecJvmTest.AnnotationA(),
         |  l = Override::class,
-        |  m = arrayOf(9, 8, 1),
+        |  m = [9, 8, 1],
         |  o = AnnotationSpecJvmTest.Breakfast.PANCAKES,
         |  p = 1_701,
         |  q = AnnotationSpecJvmTest.AnnotationC(value = "bar"),
-        |  r = arrayOf(Float::class, Double::class),
-        |  s = arrayOf(AnnotationSpecJvmTest.AnnotationC(value = "bar")),
+        |  r = [Float::class, Double::class],
+        |  s = [AnnotationSpecJvmTest.AnnotationC(value = "bar")],
         |)
         |public class Taco
         |"""
@@ -132,12 +132,12 @@ class AnnotationSpecJvmTest {
         |  f = 11.1,
         |  j = AnnotationSpecJvmTest.AnnotationA(),
         |  l = Override::class,
-        |  m = arrayOf(9, 8, 1),
+        |  m = [9, 8, 1],
         |  o = AnnotationSpecJvmTest.Breakfast.PANCAKES,
         |  p = 1_701,
         |  q = AnnotationSpecJvmTest.AnnotationC(value = "bar"),
-        |  r = arrayOf(Float::class, Double::class),
-        |  s = arrayOf(AnnotationSpecJvmTest.AnnotationC(value = "bar")),
+        |  r = [Float::class, Double::class],
+        |  s = [AnnotationSpecJvmTest.AnnotationC(value = "bar")],
         |)
         |public class IsAnnotated
         |"""
@@ -182,12 +182,12 @@ class AnnotationSpecJvmTest {
         |@AnnotationSpecJvmTest.HasDefaultsAnnotation(
         |  f = 11.1,
         |  l = Override::class,
-        |  m = arrayOf(9, 8, 1),
+        |  m = [9, 8, 1],
         |  o = AnnotationSpecJvmTest.Breakfast.PANCAKES,
         |  p = 1_701,
         |  q = AnnotationSpecJvmTest.AnnotationC(value = "bar"),
-        |  r = arrayOf(Float::class, Double::class),
-        |  s = arrayOf(AnnotationSpecJvmTest.AnnotationC(value = "bar")),
+        |  r = [Float::class, Double::class],
+        |  s = [AnnotationSpecJvmTest.AnnotationC(value = "bar")],
         |)
         |public class Taco
         |"""
@@ -217,19 +217,19 @@ class AnnotationSpecJvmTest {
         |  d = 8,
         |  e = 9.0f,
         |  f = 11.1,
-        |  g = arrayOf('\u0000', '쫾', 'z', '€', 'ℕ', '"', '\'', '\t', '\n'),
+        |  g = ['\u0000', '쫾', 'z', '€', 'ℕ', '"', '\'', '\t', '\n'],
         |  h = true,
         |  i = AnnotationSpecJvmTest.Breakfast.WAFFLES,
         |  j = AnnotationSpecJvmTest.AnnotationA(),
         |  k = "maple",
         |  l = Override::class,
-        |  m = arrayOf(9, 8, 1),
-        |  n = arrayOf(AnnotationSpecJvmTest.Breakfast.WAFFLES, AnnotationSpecJvmTest.Breakfast.PANCAKES),
+        |  m = [9, 8, 1],
+        |  n = [AnnotationSpecJvmTest.Breakfast.WAFFLES, AnnotationSpecJvmTest.Breakfast.PANCAKES],
         |  o = AnnotationSpecJvmTest.Breakfast.PANCAKES,
         |  p = 1_701,
         |  q = AnnotationSpecJvmTest.AnnotationC(value = "bar"),
-        |  r = arrayOf(Float::class, Double::class),
-        |  s = arrayOf(AnnotationSpecJvmTest.AnnotationC(value = "bar")),
+        |  r = [Float::class, Double::class],
+        |  s = [AnnotationSpecJvmTest.AnnotationC(value = "bar")],
         |)
         |public class Taco
         |"""
@@ -260,7 +260,7 @@ class AnnotationSpecJvmTest {
         |import java.lang.Object
         |import kotlin.Boolean
         |
-        |@AnnotationSpecJvmTest.AnnotationWithArrayValue(value = arrayOf(Object::class, Boolean::class))
+        |@AnnotationSpecJvmTest.AnnotationWithArrayValue(value = [Object::class, Boolean::class])
         |public class Result
         """
           .trimMargin()
@@ -284,7 +284,7 @@ class AnnotationSpecJvmTest {
         |import java.lang.Object
         |import kotlin.Boolean
         |
-        |@AnnotationSpecJvmTest.AnnotationWithArrayValue(value = arrayOf(Object::class, Boolean::class))
+        |@AnnotationSpecJvmTest.AnnotationWithArrayValue(value = [Object::class, Boolean::class])
         |public class Result
         """
           .trimMargin()

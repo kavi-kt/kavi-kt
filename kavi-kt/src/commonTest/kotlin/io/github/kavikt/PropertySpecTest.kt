@@ -691,8 +691,8 @@ class PropertySpecTest {
     assertThat(propertySpec.toString())
       .isEqualTo(
         """
-        |context(kotlin.String)
         |@io.github.kavikt.PropertySpecTest.TestAnnotation
+        |context(kotlin.String)
         |val foo: kotlin.Int
         |  get() = length
         |"""
@@ -768,8 +768,8 @@ class PropertySpecTest {
     assertThat(propertySpec.toString())
       .isEqualTo(
         """
-        |context(str: kotlin.String)
         |@io.github.kavikt.PropertySpecTest.TestAnnotation
+        |context(str: kotlin.String)
         |val foo: kotlin.Int
         |  get() = str.length
         |"""

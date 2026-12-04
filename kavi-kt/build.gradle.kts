@@ -104,23 +104,23 @@ kotlin {
       }
     }
 
-    val nonJvmMain by creating {
+    val nonJvmMain = create("nonJvmMain") {
       dependsOn(commonMain.get())
     }
-    val jvmNativeMain by creating {
+    val jvmNativeMain = create("jvmNativeMain") {
       dependsOn(commonMain.get())
     }
-    val nonWasmTest by creating {
+    val nonWasmTest = create("nonWasmTest") {
       dependsOn(commonTest.get())
     }
-    val jvmNativeTest by creating {
+    val jvmNativeTest = create("jvmNativeTest") {
       dependsOn(nonWasmTest)
     }
-    val nativeMain by creating {
+    val nativeMain = create("nativeMain") {
       dependsOn(nonJvmMain)
       dependsOn(jvmNativeMain)
     }
-    val nativeTest by creating {
+    val nativeTest = create("nativeTest") {
       dependsOn(jvmNativeTest)
     }
 

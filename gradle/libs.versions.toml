@@ -13,18 +13,18 @@
 # limitations under the License.
 
 [versions]
-kotlin = "2.4.0"
+kotlin = "2.4.20"
 kct = "0.13.0"
-ksp = "2.3.10"
+ksp = "2.3.11"
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 dokka = { id = "org.jetbrains.dokka", version = "2.2.0" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-spotless = { id = "com.diffplug.spotless", version = "8.8.0" }
+spotless = { id = "com.diffplug.spotless", version = "8.10.2" }
 mavenPublish = { id = "com.vanniktech.maven.publish", version = "0.37.0" }
-kotlinBinaryCompatibilityValidator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version = "0.18.1" }
+kotlinBinaryCompatibilityValidator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version = "0.18.2" }
 
 [libraries]
 autoCommon = { module = "com.google.auto:auto-common", version = "1.2.2" }
@@ -49,7 +49,7 @@ okio-fakefilesystem = "com.squareup.okio:okio-fakefilesystem:3.17.0"
 
 assertk = "com.willowtreeapps.assertk:assertk:0.28.1"
 compileTesting = { module = "com.google.testing.compile:compile-testing", version = "0.23.0" }
-jimfs = { module = "com.google.jimfs:jimfs", version = "1.3.1" }
+jimfs = { module = "com.google.jimfs:jimfs", version = "1.3.2" }
 ecj = { module = "org.eclipse.jdt.core.compiler:ecj", version = "4.6.1" }
 kotlinCompileTesting = { module = "dev.zacsweers.kctfork:core", version.ref = "kct" }
 kotlinCompileTesting-ksp = { module = "dev.zacsweers.kctfork:ksp", version.ref = "kct" }

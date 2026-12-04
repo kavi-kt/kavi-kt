@@ -88,12 +88,12 @@ private constructor(
     } else {
       codeWriter.emitKdoc(kdoc.ensureEndsWithNewLine())
     }
+    codeWriter.emitAnnotations(annotations, false)
     if (contextParameters.isNotEmpty()) {
       codeWriter.emitContextParameters(contextParameters, suffix = "\n")
     } else {
       codeWriter.emitContextReceivers(contextReceiverTypes, suffix = "\n")
     }
-    codeWriter.emitAnnotations(annotations, false)
     codeWriter.emitModifiers(modifiers, implicitModifiers)
 
     if (!isConstructor && !name.isAccessor) {
@@ -235,7 +235,7 @@ private constructor(
   }
 
   private fun CodeBlock.asExpressionBody(): CodeBlock? {
-    val codeBlock = this.trim()
+    val codeBlock = this.trim(keepBalanced = true)
 
     // If after trimming there are unmatched closing statement symbols, we can't have an expression
     // body.

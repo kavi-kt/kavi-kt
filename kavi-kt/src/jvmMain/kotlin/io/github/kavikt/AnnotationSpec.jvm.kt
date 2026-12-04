@@ -58,12 +58,12 @@ private class Visitor(val builder: CodeBlock.Builder) :
   override fun visitType(t: TypeMirror, name: String) = builder.add("%T::class", t.asTypeName())
 
   override fun visitArray(values: List<AnnotationValue>, name: String): CodeBlock.Builder {
-    builder.add("arrayOf(⇥⇥")
+    builder.add("[⇥⇥")
     values.forEachIndexed { index, value ->
       if (index > 0) builder.add(", ")
       value.accept(this, name)
     }
-    builder.add("⇤⇤)")
+    builder.add("⇤⇤]")
     return builder
   }
 }
@@ -85,12 +85,12 @@ internal fun Annotation.toAnnotationSpec(includeDefaultValues: Boolean): Annotat
       val member = CodeBlock.builder()
       member.add("%L = ", method.name)
       if (value.javaClass.isArray) {
-        member.add("arrayOf(⇥⇥")
+        member.add("[⇥⇥")
         for (i in 0..<Array.getLength(value)) {
           if (i > 0) member.add(", ")
           member.add(memberForValue(Array.get(value, i)))
         }
-        member.add("⇤⇤)")
+        member.add("⇤⇤]")
         builder.addMember(member.build())
         continue
       }
