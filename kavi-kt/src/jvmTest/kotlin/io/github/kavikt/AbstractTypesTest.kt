@@ -148,6 +148,8 @@ abstract class AbstractTypesTest {
     assertThat(type.toString()).isEqualTo("kotlin.collections.Map<kotlin.String, kotlin.Long>")
   }
 
+  // kmp: moved to WildcardTypeNameTest.kt: starProjection
+
   @Ignore("Figure out what this maps to in Kotlin.")
   @Test fun starProjectionFromMirror() {
     val wildcard = types.getWildcardType(null, null)
