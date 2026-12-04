@@ -16,6 +16,7 @@
  */
 package io.github.kavikt
 
+import DefaultPackageClass
 import assertk.assertFailure
 import assertk.assertThat
 import assertk.assertions.containsExactly
@@ -74,6 +75,16 @@ class ClassNameJvmTest {
     assertThat(Any::class.java.asClassName().toString()).isEqualTo("java.lang.Object")
     assertThat(OuterClass.InnerClass::class.java.asClassName().toString())
       .isEqualTo("io.github.kavikt.ClassNameJvmTest.OuterClass.InnerClass")
+  }
+
+  @Test
+  fun classNameFromClassInDefaultPackage() {
+    val className = DefaultPackageClass::class.java.asClassName()
+    assertThat(className.packageName).isEqualTo("")
+    assertThat(className.simpleNames).containsExactly("DefaultPackageClass")
+    assertThat(className.toString()).isEqualTo("DefaultPackageClass")
+    assertThat(DefaultPackageClass.Nested::class.java.asClassName().reflectionName())
+      .isEqualTo("DefaultPackageClass\$Nested")
   }
 
   @Test

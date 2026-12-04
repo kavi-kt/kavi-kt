@@ -35,6 +35,7 @@ import kotlin.jvm.JvmStatic
 import kotlin.reflect.KClass
 
 /** A generated class, interface, or enum declaration. */
+@Suppress("DEPRECATION")
 @OptIn(ExperimentalKaviApi::class)
 public class TypeSpec
 private constructor(
@@ -84,8 +85,15 @@ private constructor(
   public override val typeSpecs: List<TypeSpec> = builder.typeSpecs.toImmutableList()
   public val typeAliasSpecs: List<TypeAliasSpec> = builder.typeAliasSpecs.toImmutableList()
   internal val nestedTypesSimpleNames = typeSpecs.map { it.name }.toImmutableSet()
+  @ExperimentalKaviApi
+  public val companionBlockSpecs: List<CompanionBlockSpec> =
+    builder.companionBlockSpecs.toImmutableList()
 
-  @Deprecated("Use annotations property", ReplaceWith("annotations"), ERROR)
+  @Deprecated(
+    message = "Use annotations property. This property will be removed in Kavi 3.0.",
+    replaceWith = ReplaceWith("annotations"),
+    level = ERROR,
+  )
   public val annotationSpecs: List<AnnotationSpec>
     get() = annotations
 
@@ -110,6 +118,7 @@ private constructor(
     builder.tags += tagMap.tags
     builder.originatingElements += originatingElements
     builder.contextReceiverTypes += contextReceiverTypes
+    builder.companionBlockSpecs += companionBlockSpecs
     return builder
   }
 
@@ -367,6 +376,12 @@ private constructor(
         firstMember = false
       }
 
+      for (companionBlockSpec in companionBlockSpecs) {
+        if (!firstMember) codeWriter.emit("\n")
+        companionBlockSpec.emit(codeWriter)
+        firstMember = false
+      }
+
       codeWriter.unindent()
       codeWriter.popType()
 
@@ -458,7 +473,8 @@ private constructor(
         (primaryConstructor?.body?.isEmpty() ?: true) &&
         funSpecs.isEmpty() &&
         typeSpecs.isEmpty() &&
-        typeAliasSpecs.isEmpty()
+        typeAliasSpecs.isEmpty() &&
+        companionBlockSpecs.isEmpty()
     }
 
   override fun equals(other: Any?): Boolean {
@@ -557,7 +573,12 @@ private constructor(
     override val originatingElements: MutableList<OriginatingElement> = mutableListOf()
     override val annotations: MutableList<AnnotationSpec> = mutableListOf()
 
-    @ExperimentalKaviApi override val contextReceiverTypes: MutableList<TypeName> = mutableListOf()
+    @Deprecated(
+      message =
+        "Context receivers have been superseded by context parameters. This property will be removed in Kavi 3.0."
+    )
+    @ExperimentalKaviApi
+    override val contextReceiverTypes: MutableList<TypeName> = mutableListOf()
     public val modifiers: MutableSet<KModifier> = mutableSetOf(*modifiers)
     public val superinterfaces: MutableMap<TypeName, CodeBlock?> = mutableMapOf()
     public val enumConstants: MutableMap<String, TypeSpec> = mutableMapOf()
@@ -567,8 +588,14 @@ private constructor(
     public val funSpecs: MutableList<FunSpec> = mutableListOf()
     public val typeSpecs: MutableList<TypeSpec> = mutableListOf()
     public val typeAliasSpecs: MutableList<TypeAliasSpec> = mutableListOf()
+    @ExperimentalKaviApi
+    public val companionBlockSpecs: MutableList<CompanionBlockSpec> = mutableListOf()
 
-    @Deprecated("Use annotations property", ReplaceWith("annotations"), ERROR)
+    @Deprecated(
+      message = "Use annotations property. This property will be removed in Kavi 3.0.",
+      replaceWith = ReplaceWith("annotations"),
+      level = ERROR,
+    )
     public val annotationSpecs: MutableList<AnnotationSpec>
       get() = annotations
 
@@ -725,6 +752,10 @@ private constructor(
       typeAliasSpecs += typeAliasSpec
     }
 
+    @Deprecated(
+      message =
+        "Context receivers have been superseded by context parameters. This function will be removed in Kavi 3.0."
+    )
     @ExperimentalKaviApi
     override fun contextReceivers(receiverTypes: Iterable<TypeName>): Builder = apply {
       check(isSimpleClass) { "contextReceivers can only be applied on simple classes" }
@@ -769,6 +800,11 @@ private constructor(
 
     @Suppress("RedundantOverride")
     override fun addFunctions(funSpecs: Iterable<FunSpec>): Builder = super.addFunctions(funSpecs)
+
+    @ExperimentalKaviApi
+    public fun addCompanionBlock(companionBlockSpec: CompanionBlockSpec): Builder = apply {
+      companionBlockSpecs += companionBlockSpec
+    }
 
     // endregion
 
@@ -931,14 +967,14 @@ private constructor(
     public fun classBuilder(className: ClassName): Builder = classBuilder(className.simpleName)
 
     @Deprecated(
-      "Use classBuilder() instead. This function will be removed in Kavi 2.0.",
+      "Use classBuilder() instead. This function will be removed in Kavi 3.0.",
       ReplaceWith("TypeSpec.classBuilder(name).addModifiers(KModifier.EXPECT)"),
     )
     @JvmStatic
     public fun expectClassBuilder(name: String): Builder = Builder(Kind.CLASS, name, EXPECT)
 
     @Deprecated(
-      "Use classBuilder() instead. This function will be removed in Kavi 2.0.",
+      "Use classBuilder() instead. This function will be removed in Kavi 3.0.",
       ReplaceWith("TypeSpec.classBuilder(className).addModifiers(KModifier.EXPECT)"),
     )
     @JvmStatic
@@ -946,7 +982,7 @@ private constructor(
       classBuilder(className.simpleName).addModifiers(EXPECT)
 
     @Deprecated(
-      "Use classBuilder() instead. This function will be removed in Kavi 2.0.",
+      "Use classBuilder() instead. This function will be removed in Kavi 3.0.",
       ReplaceWith("TypeSpec.classBuilder(name).addModifiers(KModifier.VALUE)"),
     )
     @JvmStatic

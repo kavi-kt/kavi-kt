@@ -220,7 +220,7 @@ private constructor(builder: Builder, private val tagMap: TagMap = builder.build
     }
 
     @Deprecated(
-      "Use addFileComment() instead.",
+      "Use addFileComment() instead. This function will be removed in Kavi 3.0.",
       ReplaceWith("addFileComment(format, args)"),
       DeprecationLevel.ERROR,
     )

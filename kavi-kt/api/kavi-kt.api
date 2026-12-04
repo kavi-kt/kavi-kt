@@ -82,6 +82,8 @@ public final class io/github/kavikt/ClassName : io/github/kavikt/TypeName, java/
 	public fun compareTo (Lio/github/kavikt/ClassName;)I
 	public synthetic fun compareTo (Ljava/lang/Object;)I
 	public final fun constructorReference ()Lio/github/kavikt/CodeBlock;
+	public fun copy (ZLjava/util/List;)Lio/github/kavikt/ClassName;
+	public synthetic fun copy (ZLjava/util/List;)Lio/github/kavikt/TypeName;
 	public fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/ClassName;
 	public synthetic fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/TypeName;
 	public final fun enclosingClassName ()Lio/github/kavikt/ClassName;
@@ -168,6 +170,17 @@ public final class io/github/kavikt/CodeBlocks {
 	public static synthetic fun joinToCode$default (Ljava/util/Collection;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;ILjava/lang/Object;)Lio/github/kavikt/CodeBlock;
 	public static synthetic fun joinToCode$default (Ljava/util/Collection;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/kavikt/CodeBlock;
 	public static final fun withIndent (Lio/github/kavikt/CodeBlock$Builder;Lkotlin/jvm/functions/Function1;)Lio/github/kavikt/CodeBlock$Builder;
+}
+
+public final class io/github/kavikt/CompanionBlockSpec$Builder : io/github/kavikt/MemberSpecHolder$Builder, io/github/kavikt/Taggable$Builder {
+	public fun addFunction (Lio/github/kavikt/FunSpec;)Lio/github/kavikt/CompanionBlockSpec$Builder;
+	public synthetic fun addFunction (Lio/github/kavikt/FunSpec;)Lio/github/kavikt/MemberSpecHolder$Builder;
+	public fun addProperty (Lio/github/kavikt/PropertySpec;)Lio/github/kavikt/CompanionBlockSpec$Builder;
+	public synthetic fun addProperty (Lio/github/kavikt/PropertySpec;)Lio/github/kavikt/MemberSpecHolder$Builder;
+	public final fun build ()Lio/github/kavikt/CompanionBlockSpec;
+	public final fun getFunSpecs ()Ljava/util/List;
+	public final fun getPropertySpecs ()Ljava/util/List;
+	public fun getTags ()Ljava/util/Map;
 }
 
 public final class io/github/kavikt/ContextParameter {
@@ -354,6 +367,7 @@ public final class io/github/kavikt/FunSpec : io/github/kavikt/Annotatable, io/g
 	public final fun getReturnKdoc ()Lio/github/kavikt/CodeBlock;
 	public final fun getReturnType ()Lio/github/kavikt/TypeName;
 	public fun getTags ()Ljava/util/Map;
+	public final fun getThrowsKdoc ()Ljava/util/Map;
 	public final fun getTypeVariables ()Ljava/util/List;
 	public static final fun getterBuilder ()Lio/github/kavikt/FunSpec$Builder;
 	public fun hashCode ()I
@@ -394,6 +408,10 @@ public final class io/github/kavikt/FunSpec$Builder : io/github/kavikt/Annotatab
 	public final fun addParameters (Ljava/lang/Iterable;)Lio/github/kavikt/FunSpec$Builder;
 	public synthetic fun addStatement (Ljava/lang/String;[Ljava/lang/Object;)Lio/github/kavikt/CodeBlockHolder$Builder;
 	public fun addStatement (Ljava/lang/String;[Ljava/lang/Object;)Lio/github/kavikt/FunSpec$Builder;
+	public final fun addThrowsKdoc (Lio/github/kavikt/ClassName;)Lio/github/kavikt/FunSpec$Builder;
+	public final fun addThrowsKdoc (Lio/github/kavikt/ClassName;Lio/github/kavikt/CodeBlock;)Lio/github/kavikt/FunSpec$Builder;
+	public final fun addThrowsKdoc (Lio/github/kavikt/ClassName;Ljava/lang/String;[Ljava/lang/Object;)Lio/github/kavikt/FunSpec$Builder;
+	public static synthetic fun addThrowsKdoc$default (Lio/github/kavikt/FunSpec$Builder;Lio/github/kavikt/ClassName;Lio/github/kavikt/CodeBlock;ILjava/lang/Object;)Lio/github/kavikt/FunSpec$Builder;
 	public final fun addTypeVariable (Lio/github/kavikt/TypeVariableName;)Lio/github/kavikt/FunSpec$Builder;
 	public final fun addTypeVariables (Ljava/lang/Iterable;)Lio/github/kavikt/FunSpec$Builder;
 	public synthetic fun beginControlFlow (Ljava/lang/String;[Ljava/lang/Object;)Lio/github/kavikt/CodeBlockHolder$Builder;
@@ -443,6 +461,14 @@ public final class io/github/kavikt/FunSpecs {
 	public static final fun addParameter (Lio/github/kavikt/FunSpec$Builder;Ljava/lang/String;Ljava/lang/reflect/Type;[Lio/github/kavikt/KModifier;)Lio/github/kavikt/FunSpec$Builder;
 	public static final fun addParameter (Lio/github/kavikt/FunSpec$Builder;Ljava/lang/String;Lkotlin/reflect/KClass;Ljava/lang/Iterable;)Lio/github/kavikt/FunSpec$Builder;
 	public static final fun addParameter (Lio/github/kavikt/FunSpec$Builder;Ljava/lang/String;Lkotlin/reflect/KClass;[Lio/github/kavikt/KModifier;)Lio/github/kavikt/FunSpec$Builder;
+	public static final fun addThrowsKdoc (Lio/github/kavikt/FunSpec$Builder;Ljava/lang/Class;)Lio/github/kavikt/FunSpec$Builder;
+	public static final fun addThrowsKdoc (Lio/github/kavikt/FunSpec$Builder;Ljava/lang/Class;Lio/github/kavikt/CodeBlock;)Lio/github/kavikt/FunSpec$Builder;
+	public static final fun addThrowsKdoc (Lio/github/kavikt/FunSpec$Builder;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Lio/github/kavikt/FunSpec$Builder;
+	public static final fun addThrowsKdoc (Lio/github/kavikt/FunSpec$Builder;Lkotlin/reflect/KClass;)Lio/github/kavikt/FunSpec$Builder;
+	public static final fun addThrowsKdoc (Lio/github/kavikt/FunSpec$Builder;Lkotlin/reflect/KClass;Lio/github/kavikt/CodeBlock;)Lio/github/kavikt/FunSpec$Builder;
+	public static final fun addThrowsKdoc (Lio/github/kavikt/FunSpec$Builder;Lkotlin/reflect/KClass;Ljava/lang/String;[Ljava/lang/Object;)Lio/github/kavikt/FunSpec$Builder;
+	public static synthetic fun addThrowsKdoc$default (Lio/github/kavikt/FunSpec$Builder;Ljava/lang/Class;Lio/github/kavikt/CodeBlock;ILjava/lang/Object;)Lio/github/kavikt/FunSpec$Builder;
+	public static synthetic fun addThrowsKdoc$default (Lio/github/kavikt/FunSpec$Builder;Lkotlin/reflect/KClass;Lio/github/kavikt/CodeBlock;ILjava/lang/Object;)Lio/github/kavikt/FunSpec$Builder;
 	public static final fun jvmModifiers (Lio/github/kavikt/FunSpec$Builder;Ljava/lang/Iterable;)V
 	public static final fun overriding (Lio/github/kavikt/FunSpec$Companion;Ljavax/lang/model/element/ExecutableElement;)Lio/github/kavikt/FunSpec$Builder;
 	public static final fun overriding (Lio/github/kavikt/FunSpec$Companion;Ljavax/lang/model/element/ExecutableElement;Ljavax/lang/model/type/DeclaredType;Ljavax/lang/model/util/Types;)Lio/github/kavikt/FunSpec$Builder;
@@ -549,6 +575,8 @@ public final class io/github/kavikt/KOperator : java/lang/Enum {
 
 public final class io/github/kavikt/LambdaTypeName : io/github/kavikt/TypeName {
 	public static final field Companion Lio/github/kavikt/LambdaTypeName$Companion;
+	public fun copy (ZLjava/util/List;)Lio/github/kavikt/LambdaTypeName;
+	public synthetic fun copy (ZLjava/util/List;)Lio/github/kavikt/TypeName;
 	public fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/LambdaTypeName;
 	public synthetic fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/TypeName;
 	public final fun copy (ZLjava/util/List;ZLjava/util/Map;)Lio/github/kavikt/LambdaTypeName;
@@ -718,6 +746,8 @@ public final class io/github/kavikt/ParameterSpecs {
 
 public final class io/github/kavikt/ParameterizedTypeName : io/github/kavikt/TypeName {
 	public static final field Companion Lio/github/kavikt/ParameterizedTypeName$Companion;
+	public fun copy (ZLjava/util/List;)Lio/github/kavikt/ParameterizedTypeName;
+	public synthetic fun copy (ZLjava/util/List;)Lio/github/kavikt/TypeName;
 	public fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/ParameterizedTypeName;
 	public synthetic fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/TypeName;
 	public final fun copy (ZLjava/util/List;Ljava/util/Map;Ljava/util/List;)Lio/github/kavikt/ParameterizedTypeName;
@@ -914,7 +944,7 @@ public final class io/github/kavikt/TypeAliasSpecs {
 public abstract class io/github/kavikt/TypeName : io/github/kavikt/Annotatable, io/github/kavikt/Taggable {
 	public static final field Companion Lio/github/kavikt/TypeName$Companion;
 	public synthetic fun <init> (ZLjava/util/List;Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun copy (ZLjava/util/List;)Lio/github/kavikt/TypeName;
+	public fun copy (ZLjava/util/List;)Lio/github/kavikt/TypeName;
 	public abstract fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/TypeName;
 	public static synthetic fun copy$default (Lio/github/kavikt/TypeName;ZLjava/util/List;ILjava/lang/Object;)Lio/github/kavikt/TypeName;
 	public static synthetic fun copy$default (Lio/github/kavikt/TypeName;ZLjava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lio/github/kavikt/TypeName;
@@ -1169,6 +1199,8 @@ public final class io/github/kavikt/TypeSpecs {
 
 public final class io/github/kavikt/TypeVariableName : io/github/kavikt/TypeName {
 	public static final field Companion Lio/github/kavikt/TypeVariableName$Companion;
+	public synthetic fun copy (ZLjava/util/List;)Lio/github/kavikt/TypeName;
+	public fun copy (ZLjava/util/List;)Lio/github/kavikt/TypeVariableName;
 	public final fun copy (ZLjava/util/List;Ljava/util/List;ZLjava/util/Map;)Lio/github/kavikt/TypeVariableName;
 	public synthetic fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/TypeName;
 	public fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/TypeVariableName;
@@ -1219,6 +1251,8 @@ public final class io/github/kavikt/TypeVariableNames {
 public final class io/github/kavikt/WildcardTypeName : io/github/kavikt/TypeName {
 	public static final field Companion Lio/github/kavikt/WildcardTypeName$Companion;
 	public static final fun consumerOf (Lio/github/kavikt/TypeName;)Lio/github/kavikt/WildcardTypeName;
+	public synthetic fun copy (ZLjava/util/List;)Lio/github/kavikt/TypeName;
+	public fun copy (ZLjava/util/List;)Lio/github/kavikt/WildcardTypeName;
 	public synthetic fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/TypeName;
 	public fun copy (ZLjava/util/List;Ljava/util/Map;)Lio/github/kavikt/WildcardTypeName;
 	public final fun getInTypes ()Ljava/util/List;

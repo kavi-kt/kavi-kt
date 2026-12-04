@@ -23,6 +23,7 @@ import assertk.assertions.hasMessage
 import assertk.assertions.isEqualTo
 import assertk.assertions.isInstanceOf
 import assertk.assertions.isTrue
+import io.github.kavikt.KModifier.COMPANION
 import io.github.kavikt.KModifier.EXTERNAL
 import io.github.kavikt.KModifier.PRIVATE
 import io.github.kavikt.KModifier.PUBLIC
@@ -623,6 +624,7 @@ class PropertySpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun varWithContextReceiver() {
     val propertySpec =
@@ -652,6 +654,7 @@ class PropertySpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun valWithContextReceiver() {
     val propertySpec =
@@ -672,6 +675,7 @@ class PropertySpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @OptIn(DelicateKaviApi::class)
   @Test
   fun annotatedValWithContextReceiver() {
@@ -822,6 +826,7 @@ class PropertySpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun valWithBothContextReceiverAndContextParameter() {
     assertFailure {
@@ -903,6 +908,25 @@ class PropertySpecTest {
 
         """
           .trimIndent()
+      )
+  }
+
+  @Test
+  fun companionExtensionProperty() {
+    val className = ClassName(packageName = "", "Vector")
+    val spec =
+      PropertySpec.builder("UnitX", className, COMPANION)
+        .receiver(className)
+        .getter(FunSpec.getterBuilder().addStatement("return %T(1.0, 0.0)", className).build())
+        .build()
+
+    assertThat(spec.toString())
+      .isEqualTo(
+        """
+        |companion val Vector.UnitX: Vector
+        |  get() = Vector(1.0, 0.0)
+        |"""
+          .trimMargin()
       )
   }
 }

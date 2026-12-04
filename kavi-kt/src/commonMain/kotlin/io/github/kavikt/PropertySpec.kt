@@ -23,6 +23,7 @@ import kotlin.jvm.JvmStatic
 import kotlin.reflect.KClass
 
 /** A generated property declaration. */
+@Suppress("DEPRECATION")
 @OptIn(ExperimentalKaviApi::class)
 public class PropertySpec
 private constructor(
@@ -214,7 +215,12 @@ private constructor(
     override val originatingElements: MutableList<OriginatingElement> = mutableListOf()
     override val annotations: MutableList<AnnotationSpec> = mutableListOf()
 
-    @ExperimentalKaviApi override val contextReceiverTypes: MutableList<TypeName> = mutableListOf()
+    @Deprecated(
+      message =
+        "Context receivers have been superseded by context parameters. Use ContextParameterizable.Builder.contextParameters instead. This property will be removed in Kavi 3.0."
+    )
+    @ExperimentalKaviApi
+    override val contextReceiverTypes: MutableList<TypeName> = mutableListOf()
 
     @ExperimentalKaviApi
     override val contextParameters: MutableList<ContextParameter> = mutableListOf()

@@ -105,7 +105,8 @@ internal fun stringLiteralWithQuotes(
   isInsideRawString: Boolean = false,
   isConstantContext: Boolean = false,
 ): String {
-  if (!isConstantContext && '\n' in value) {
+  // A raw string reads a bare carriage return as a line terminator, so use the escaped form.
+  if (!isConstantContext && '\n' in value && '\r' !in value) {
     val result = StringBuilder(value.length + 32)
     result.append("\"\"\"\n|")
     var i = 0
@@ -136,7 +137,15 @@ internal fun stringLiteralWithQuotes(
     // using pre-formatted strings allows us to get away with not escaping symbols that would
     // normally require escaping, e.g. "foo ${"bar"} baz"
     if (isInsideRawString) result.append("\"\"\"") else result.append('"')
-    for (c in value) {
+    var i = 0
+    while (i < value.length) {
+      val c = value[i++]
+      // Don't inadvertently end the raw string too early.
+      if (isInsideRawString && c == '"' && value.regionMatches(i - 1, "\"\"\"", 0, 3)) {
+        result.append("\"\"\${'\"'}")
+        i += 2
+        continue
+      }
       // Trivial case: single quote must not be escaped.
       if (c == '\'') {
         result.append("'")
@@ -152,6 +161,11 @@ internal fun stringLiteralWithQuotes(
         result.append("\${\'\$\'}")
         continue
       }
+      // Line terminators can't appear in a raw string literally, so splice them in as templates.
+      if (isInsideRawString && (c == '\r' || c == '\n')) {
+        result.append(if (c == '\r') "\${'\\r'}" else "\${'\\n'}")
+        continue
+      }
       // Default case: just let character literal do its work.
       result.append(if (isInsideRawString) c else characterLiteralWithoutSingleQuotes(c))
       // Need to append indent after linefeed?
@@ -163,7 +177,7 @@ internal fun stringLiteralWithQuotes(
 
 internal fun CodeBlock.ensureEndsWithNewLine() = trimTrailingNewLine('\n')
 
-internal fun CodeBlock.trimTrailingNewLine(replaceWith: Char? = null) =
+internal fun CodeBlock.trimTrailingNewLine(replaceWith: Char? = null): CodeBlock =
   if (isEmpty()) {
     this
   } else {
@@ -172,13 +186,19 @@ internal fun CodeBlock.trimTrailingNewLine(replaceWith: Char? = null) =
       if (lastFormatPart.isPlaceholder && args.isNotEmpty()) {
         val lastArg = args.last()
         if (lastArg is String) {
-          val trimmedArg = lastArg.trimEnd('\n')
-          args[args.size - 1] =
-            if (replaceWith != null) {
-              trimmedArg + replaceWith
-            } else {
-              trimmedArg
-            }
+          if (lastFormatPart == "%L") {
+            val trimmedArg = lastArg.trimEnd('\n')
+            args[args.size - 1] =
+              if (replaceWith != null) {
+                trimmedArg + replaceWith
+              } else {
+                trimmedArg
+              }
+          } else if (replaceWith != null) {
+            formatParts += "$replaceWith"
+          }
+        } else if (lastArg is CodeBlock && lastFormatPart == "%L") {
+          args[args.size - 1] = lastArg.trimTrailingNewLine(replaceWith)
         }
       } else {
         formatParts[formatParts.lastIndexOf(lastFormatPart)] = lastFormatPart.trimEnd('\n')

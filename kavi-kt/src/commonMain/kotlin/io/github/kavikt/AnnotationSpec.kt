@@ -24,7 +24,7 @@ public class AnnotationSpec
 private constructor(builder: Builder, private val tagMap: TagMap = builder.buildTagMap()) :
   Taggable by tagMap {
   @Deprecated(
-    message = "Use typeName instead. This property will be removed in Kavi 2.0.",
+    message = "Use typeName instead. This property will be removed in Kavi 3.0.",
     replaceWith = ReplaceWith("typeName"),
   )
   public val className: ClassName

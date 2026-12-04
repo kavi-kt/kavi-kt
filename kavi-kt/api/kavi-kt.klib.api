@@ -283,6 +283,7 @@ final class io.github.kavikt/ClassName : io.github.kavikt/TypeName, kotlin/Compa
 
     final fun compareTo(io.github.kavikt/ClassName): kotlin/Int // io.github.kavikt/ClassName.compareTo|compareTo(io.github.kavikt.ClassName){}[0]
     final fun constructorReference(): io.github.kavikt/CodeBlock // io.github.kavikt/ClassName.constructorReference|constructorReference(){}[0]
+    final fun copy(kotlin/Boolean, kotlin.collections/List<io.github.kavikt/AnnotationSpec>): io.github.kavikt/ClassName // io.github.kavikt/ClassName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>){}[0]
     final fun copy(kotlin/Boolean, kotlin.collections/List<io.github.kavikt/AnnotationSpec>, kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any>): io.github.kavikt/ClassName // io.github.kavikt/ClassName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>;kotlin.collections.Map<kotlin.reflect.KClass<*>,kotlin.Any>){}[0]
     final fun enclosingClassName(): io.github.kavikt/ClassName? // io.github.kavikt/ClassName.enclosingClassName|enclosingClassName(){}[0]
     final fun hashCode(): kotlin/Int // io.github.kavikt/ClassName.hashCode|hashCode(){}[0]
@@ -478,6 +479,8 @@ final class io.github.kavikt/FunSpec : io.github.kavikt/Annotatable, io.github.k
         final fun <get-returnType>(): io.github.kavikt/TypeName // io.github.kavikt/FunSpec.returnType.<get-returnType>|<get-returnType>(){}[0]
     final val tags // io.github.kavikt/FunSpec.tags|{}tags[0]
         final fun <get-tags>(): kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any> // io.github.kavikt/FunSpec.tags.<get-tags>|<get-tags>(){}[0]
+    final val throwsKdoc // io.github.kavikt/FunSpec.throwsKdoc|{}throwsKdoc[0]
+        final fun <get-throwsKdoc>(): kotlin.collections/Map<io.github.kavikt/ClassName, io.github.kavikt/CodeBlock> // io.github.kavikt/FunSpec.throwsKdoc.<get-throwsKdoc>|<get-throwsKdoc>(){}[0]
     final val typeVariables // io.github.kavikt/FunSpec.typeVariables|{}typeVariables[0]
         final fun <get-typeVariables>(): kotlin.collections/List<io.github.kavikt/TypeVariableName> // io.github.kavikt/FunSpec.typeVariables.<get-typeVariables>|<get-typeVariables>(){}[0]
 
@@ -519,6 +522,8 @@ final class io.github.kavikt/FunSpec : io.github.kavikt/Annotatable, io.github.k
         final fun addParameter(kotlin/String, io.github.kavikt/TypeName, kotlin/Array<out io.github.kavikt/KModifier>...): io.github.kavikt/FunSpec.Builder // io.github.kavikt/FunSpec.Builder.addParameter|addParameter(kotlin.String;io.github.kavikt.TypeName;kotlin.Array<out|io.github.kavikt.KModifier>...){}[0]
         final fun addParameters(kotlin.collections/Iterable<io.github.kavikt/ParameterSpec>): io.github.kavikt/FunSpec.Builder // io.github.kavikt/FunSpec.Builder.addParameters|addParameters(kotlin.collections.Iterable<io.github.kavikt.ParameterSpec>){}[0]
         final fun addStatement(kotlin/String, kotlin/Array<out kotlin/Any?>...): io.github.kavikt/FunSpec.Builder // io.github.kavikt/FunSpec.Builder.addStatement|addStatement(kotlin.String;kotlin.Array<out|kotlin.Any?>...){}[0]
+        final fun addThrowsKdoc(io.github.kavikt/ClassName, io.github.kavikt/CodeBlock = ...): io.github.kavikt/FunSpec.Builder // io.github.kavikt/FunSpec.Builder.addThrowsKdoc|addThrowsKdoc(io.github.kavikt.ClassName;io.github.kavikt.CodeBlock){}[0]
+        final fun addThrowsKdoc(io.github.kavikt/ClassName, kotlin/String, kotlin/Array<out kotlin/Any>...): io.github.kavikt/FunSpec.Builder // io.github.kavikt/FunSpec.Builder.addThrowsKdoc|addThrowsKdoc(io.github.kavikt.ClassName;kotlin.String;kotlin.Array<out|kotlin.Any>...){}[0]
         final fun addTypeVariable(io.github.kavikt/TypeVariableName): io.github.kavikt/FunSpec.Builder // io.github.kavikt/FunSpec.Builder.addTypeVariable|addTypeVariable(io.github.kavikt.TypeVariableName){}[0]
         final fun addTypeVariables(kotlin.collections/Iterable<io.github.kavikt/TypeVariableName>): io.github.kavikt/FunSpec.Builder // io.github.kavikt/FunSpec.Builder.addTypeVariables|addTypeVariables(kotlin.collections.Iterable<io.github.kavikt.TypeVariableName>){}[0]
         final fun beginControlFlow(kotlin/String, kotlin/Array<out kotlin/Any?>...): io.github.kavikt/FunSpec.Builder // io.github.kavikt/FunSpec.Builder.beginControlFlow|beginControlFlow(kotlin.String;kotlin.Array<out|kotlin.Any?>...){}[0]
@@ -573,6 +578,7 @@ final class io.github.kavikt/LambdaTypeName : io.github.kavikt/TypeName { // io.
         final fun <get-returnType>(): io.github.kavikt/TypeName // io.github.kavikt/LambdaTypeName.returnType.<get-returnType>|<get-returnType>(){}[0]
 
     final fun copy(kotlin/Boolean = ..., kotlin.collections/List<io.github.kavikt/AnnotationSpec> = ..., kotlin/Boolean = ..., kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any> = ...): io.github.kavikt/LambdaTypeName // io.github.kavikt/LambdaTypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>;kotlin.Boolean;kotlin.collections.Map<kotlin.reflect.KClass<*>,kotlin.Any>){}[0]
+    final fun copy(kotlin/Boolean, kotlin.collections/List<io.github.kavikt/AnnotationSpec>): io.github.kavikt/LambdaTypeName // io.github.kavikt/LambdaTypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>){}[0]
     final fun copy(kotlin/Boolean, kotlin.collections/List<io.github.kavikt/AnnotationSpec>, kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any>): io.github.kavikt/LambdaTypeName // io.github.kavikt/LambdaTypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>;kotlin.collections.Map<kotlin.reflect.KClass<*>,kotlin.Any>){}[0]
     final fun hashCode(): kotlin/Int // io.github.kavikt/LambdaTypeName.hashCode|hashCode(){}[0]
 
@@ -691,6 +697,7 @@ final class io.github.kavikt/ParameterizedTypeName : io.github.kavikt/TypeName {
         final fun <get-typeArguments>(): kotlin.collections/List<io.github.kavikt/TypeName> // io.github.kavikt/ParameterizedTypeName.typeArguments.<get-typeArguments>|<get-typeArguments>(){}[0]
 
     final fun copy(kotlin/Boolean = ..., kotlin.collections/List<io.github.kavikt/AnnotationSpec> = ..., kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any> = ..., kotlin.collections/List<io.github.kavikt/TypeName> = ...): io.github.kavikt/ParameterizedTypeName // io.github.kavikt/ParameterizedTypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>;kotlin.collections.Map<kotlin.reflect.KClass<*>,kotlin.Any>;kotlin.collections.List<io.github.kavikt.TypeName>){}[0]
+    final fun copy(kotlin/Boolean, kotlin.collections/List<io.github.kavikt/AnnotationSpec>): io.github.kavikt/ParameterizedTypeName // io.github.kavikt/ParameterizedTypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>){}[0]
     final fun copy(kotlin/Boolean, kotlin.collections/List<io.github.kavikt/AnnotationSpec>, kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any>): io.github.kavikt/ParameterizedTypeName // io.github.kavikt/ParameterizedTypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>;kotlin.collections.Map<kotlin.reflect.KClass<*>,kotlin.Any>){}[0]
     final fun hashCode(): kotlin/Int // io.github.kavikt/ParameterizedTypeName.hashCode|hashCode(){}[0]
     final fun nestedClass(kotlin/String, kotlin.collections/List<io.github.kavikt/TypeName>): io.github.kavikt/ParameterizedTypeName // io.github.kavikt/ParameterizedTypeName.nestedClass|nestedClass(kotlin.String;kotlin.collections.List<io.github.kavikt.TypeName>){}[0]
@@ -1009,6 +1016,7 @@ final class io.github.kavikt/TypeVariableName : io.github.kavikt/TypeName { // i
         final fun <get-variance>(): io.github.kavikt/KModifier? // io.github.kavikt/TypeVariableName.variance.<get-variance>|<get-variance>(){}[0]
 
     final fun copy(kotlin/Boolean = ..., kotlin.collections/List<io.github.kavikt/AnnotationSpec> = ..., kotlin.collections/List<io.github.kavikt/TypeName> = ..., kotlin/Boolean = ..., kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any> = ...): io.github.kavikt/TypeVariableName // io.github.kavikt/TypeVariableName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>;kotlin.collections.List<io.github.kavikt.TypeName>;kotlin.Boolean;kotlin.collections.Map<kotlin.reflect.KClass<*>,kotlin.Any>){}[0]
+    final fun copy(kotlin/Boolean, kotlin.collections/List<io.github.kavikt/AnnotationSpec>): io.github.kavikt/TypeVariableName // io.github.kavikt/TypeVariableName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>){}[0]
     final fun copy(kotlin/Boolean, kotlin.collections/List<io.github.kavikt/AnnotationSpec>, kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any>): io.github.kavikt/TypeVariableName // io.github.kavikt/TypeVariableName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>;kotlin.collections.Map<kotlin.reflect.KClass<*>,kotlin.Any>){}[0]
     final fun hashCode(): kotlin/Int // io.github.kavikt/TypeVariableName.hashCode|hashCode(){}[0]
 
@@ -1025,6 +1033,7 @@ final class io.github.kavikt/WildcardTypeName : io.github.kavikt/TypeName { // i
     final val outTypes // io.github.kavikt/WildcardTypeName.outTypes|{}outTypes[0]
         final fun <get-outTypes>(): kotlin.collections/List<io.github.kavikt/TypeName> // io.github.kavikt/WildcardTypeName.outTypes.<get-outTypes>|<get-outTypes>(){}[0]
 
+    final fun copy(kotlin/Boolean, kotlin.collections/List<io.github.kavikt/AnnotationSpec>): io.github.kavikt/WildcardTypeName // io.github.kavikt/WildcardTypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>){}[0]
     final fun copy(kotlin/Boolean, kotlin.collections/List<io.github.kavikt/AnnotationSpec>, kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any>): io.github.kavikt/WildcardTypeName // io.github.kavikt/WildcardTypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>;kotlin.collections.Map<kotlin.reflect.KClass<*>,kotlin.Any>){}[0]
     final fun hashCode(): kotlin/Int // io.github.kavikt/WildcardTypeName.hashCode|hashCode(){}[0]
 
@@ -1045,9 +1054,9 @@ sealed class io.github.kavikt/TypeName : io.github.kavikt/Annotatable, io.github
         open fun <get-tags>(): kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any> // io.github.kavikt/TypeName.tags.<get-tags>|<get-tags>(){}[0]
 
     abstract fun copy(kotlin/Boolean = ..., kotlin.collections/List<io.github.kavikt/AnnotationSpec> = ..., kotlin.collections/Map<kotlin.reflect/KClass<*>, kotlin/Any> = ...): io.github.kavikt/TypeName // io.github.kavikt/TypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>;kotlin.collections.Map<kotlin.reflect.KClass<*>,kotlin.Any>){}[0]
-    final fun copy(kotlin/Boolean = ..., kotlin.collections/List<io.github.kavikt/AnnotationSpec> = ...): io.github.kavikt/TypeName // io.github.kavikt/TypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kavikt/TypeName.equals|equals(kotlin.Any?){}[0]
     open fun <#A1: kotlin/Any> tag(kotlin.reflect/KClass<#A1>): #A1? // io.github.kavikt/TypeName.tag|tag(kotlin.reflect.KClass<0:0>){0§<kotlin.Any>}[0]
+    open fun copy(kotlin/Boolean = ..., kotlin.collections/List<io.github.kavikt/AnnotationSpec> = ...): io.github.kavikt/TypeName // io.github.kavikt/TypeName.copy|copy(kotlin.Boolean;kotlin.collections.List<io.github.kavikt.AnnotationSpec>){}[0]
     open fun hashCode(): kotlin/Int // io.github.kavikt/TypeName.hashCode|hashCode(){}[0]
     open fun toString(): kotlin/String // io.github.kavikt/TypeName.toString|toString(){}[0]
 
@@ -1218,6 +1227,12 @@ final fun (io.github.kavikt/FunSpec.Builder).io.github.kavikt/addParameter(kotli
 
 // Targets: [native]
 final fun (io.github.kavikt/FunSpec.Builder).io.github.kavikt/addParameter(kotlin/String, kotlin.reflect/KClass<*>, kotlin/Array<out io.github.kavikt/KModifier>...): io.github.kavikt/FunSpec.Builder // io.github.kavikt/addParameter|addParameter@io.github.kavikt.FunSpec.Builder(kotlin.String;kotlin.reflect.KClass<*>;kotlin.Array<out|io.github.kavikt.KModifier>...){}[0]
+
+// Targets: [native]
+final fun (io.github.kavikt/FunSpec.Builder).io.github.kavikt/addThrowsKdoc(kotlin.reflect/KClass<out kotlin/Throwable>, io.github.kavikt/CodeBlock = ...): io.github.kavikt/FunSpec.Builder // io.github.kavikt/addThrowsKdoc|addThrowsKdoc@io.github.kavikt.FunSpec.Builder(kotlin.reflect.KClass<out|kotlin.Throwable>;io.github.kavikt.CodeBlock){}[0]
+
+// Targets: [native]
+final fun (io.github.kavikt/FunSpec.Builder).io.github.kavikt/addThrowsKdoc(kotlin.reflect/KClass<out kotlin/Throwable>, kotlin/String, kotlin/Array<out kotlin/Any>...): io.github.kavikt/FunSpec.Builder // io.github.kavikt/addThrowsKdoc|addThrowsKdoc@io.github.kavikt.FunSpec.Builder(kotlin.reflect.KClass<out|kotlin.Throwable>;kotlin.String;kotlin.Array<out|kotlin.Any>...){}[0]
 
 // Targets: [native]
 final fun (io.github.kavikt/FunSpec.Builder).io.github.kavikt/receiver(kotlin.reflect/KClass<*>, io.github.kavikt/CodeBlock = ...): io.github.kavikt/FunSpec.Builder // io.github.kavikt/receiver|receiver@io.github.kavikt.FunSpec.Builder(kotlin.reflect.KClass<*>;io.github.kavikt.CodeBlock){}[0]

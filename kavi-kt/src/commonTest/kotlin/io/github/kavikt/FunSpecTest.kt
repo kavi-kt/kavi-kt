@@ -25,6 +25,7 @@ import assertk.assertions.isInstanceOf
 import assertk.assertions.isTrue
 import io.github.kavikt.FunSpec.Companion.GETTER
 import io.github.kavikt.FunSpec.Companion.SETTER
+import io.github.kavikt.KModifier.COMPANION
 import io.github.kavikt.ParameterizedTypeName.Companion.parameterizedBy
 import kotlin.test.Test
 
@@ -678,6 +679,7 @@ class FunSpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun functionWithContextReceiver() {
     val stringType = STRING
@@ -695,6 +697,7 @@ class FunSpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun functionWithMultipleContextReceivers() {
     val stringType = STRING
@@ -714,6 +717,7 @@ class FunSpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun functionWithGenericContextReceiver() {
     val genericType = TypeVariableName("T")
@@ -732,6 +736,7 @@ class FunSpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun annotatedFunctionWithContextReceiver() {
     val funSpec =
@@ -755,6 +760,7 @@ class FunSpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun functionWithAnnotatedContextReceiver() {
     val genericType =
@@ -779,6 +785,7 @@ class FunSpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun constructorWithContextReceiver() {
     assertFailure { FunSpec.constructorBuilder().contextReceivers(STRING) }
@@ -786,6 +793,7 @@ class FunSpecTest {
       .hasMessage("constructors cannot have context receivers")
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun accessorWithContextReceiver() {
     assertFailure { FunSpec.getterBuilder().contextReceivers(STRING) }
@@ -913,6 +921,7 @@ class FunSpecTest {
       )
   }
 
+  @Suppress("DEPRECATION")
   @Test
   fun functionWithBothContextReceiverAndContextParameter() {
     assertFailure {
@@ -1202,6 +1211,64 @@ class FunSpecTest {
   }
 
   @Test
+  fun constructorDelegateWithMultilineArgument() {
+    val funSpec =
+      FunSpec.constructorBuilder()
+        .addParameter("name", STRING)
+        .callThisConstructor(
+          CodeBlock.of("name"),
+          buildCodeBlock {
+            beginControlFlow("computeValue")
+            addStatement("fallback()")
+            endControlFlow()
+          },
+        )
+        .addStatement("println()")
+        .build()
+
+    assertThat(funSpec.toString())
+      .isEqualTo(
+        """
+        |public constructor(name: kotlin.String) : this(
+        |  name,
+        |  computeValue {
+        |    fallback()
+        |  },
+        |) {
+        |  println()
+        |}
+        |"""
+          .trimMargin()
+      )
+  }
+
+  @Test
+  fun constructorDelegateWithMultilinePositionalArgument() {
+    val lambda = buildCodeBlock {
+      beginControlFlow("computeValue")
+      addStatement("fallback()")
+      endControlFlow()
+    }
+    val funSpec =
+      FunSpec.constructorBuilder()
+        .callSuperConstructor(CodeBlock.of("%2L,\n%1L", lambda, "first"))
+        .build()
+
+    assertThat(funSpec.toString())
+      .isEqualTo(
+        """
+        |public constructor() : super(
+        |  first,
+        |  computeValue {
+        |    fallback()
+        |  },
+        |)
+        |"""
+          .trimMargin()
+      )
+  }
+
+  @Test
   fun addingDelegateParametersToNonConstructorForbidden() {
     assertFailure { FunSpec.builder("main").callThisConstructor("a", "b", "c") }
       .isInstanceOf<IllegalStateException>()
@@ -1381,6 +1448,68 @@ class FunSpecTest {
         |"""
           .trimMargin()
       )
+  }
+
+  @Test
+  fun throwsKdoc() {
+    val funSpec =
+      FunSpec.builder("read")
+        .addThrowsKdoc(ClassName("java.io", "IOException"), "if the file can't be read.")
+        .build()
+
+    assertThat(funSpec.toString())
+      .isEqualTo(
+        """
+        |/**
+        | * @throws java.io.IOException if the file can't be read.
+        | */
+        |public fun read() {
+        |}
+        |"""
+          .trimMargin()
+      )
+  }
+
+  @Test
+  fun throwsKdocWithMainKdoc() {
+    val funSpec =
+      FunSpec.builder("read")
+        .addKdoc("Reads the file.")
+        .addThrowsKdoc(
+          ClassName("java.io", "IOException"),
+          CodeBlock.of("if the file can't be read."),
+        )
+        .build()
+
+    assertThat(funSpec.toString())
+      .isEqualTo(
+        """
+        |/**
+        | * Reads the file.
+        | *
+        | * @throws java.io.IOException if the file can't be read.
+        | */
+        |public fun read() {
+        |}
+        |"""
+          .trimMargin()
+      )
+  }
+
+  // kmp: this test was extracted: throwsKdocWithoutDescription
+
+  // kmp: this test was extracted: withAllKdocTagsAndThrowsKdoc
+
+  // kmp: this test was extracted: throwsKdocToBuilder
+
+  @Test
+  fun throwsKdocNullableThrowable() {
+    assertFailure {
+        FunSpec.builder("read")
+          .addThrowsKdoc(ClassName("java.io", "IOException").copy(nullable = true))
+      }
+      .isInstanceOf<IllegalArgumentException>()
+      .hasMessage("throwable type java.io.IOException? cannot be nullable")
   }
 
   @Test
@@ -1699,6 +1828,27 @@ class FunSpecTest {
         |  return 1
         |  .plus(2)
         |}
+        |"""
+          .trimMargin()
+      )
+  }
+
+  @Test
+  fun companionExtensionFunction() {
+    val className = ClassName(packageName = "", "Vector")
+    val spec =
+      FunSpec.builder("unit")
+        .addModifiers(COMPANION)
+        .receiver(className)
+        .addParameter("angle", DOUBLE)
+        .addCode("return %T(cos(angle), sin(angle))", className)
+        .returns(className)
+        .build()
+
+    assertThat(spec.toString())
+      .isEqualTo(
+        """
+        |public companion fun Vector.unit(angle: kotlin.Double): Vector = Vector(cos(angle), sin(angle))
         |"""
           .trimMargin()
       )

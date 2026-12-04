@@ -65,7 +65,7 @@ public fun ParameterSpec.Companion.unnamed(type: Type): ParameterSpec = unnamed(
 
 /** No JVM modifiers apply to Kotlin parameters; calling this always fails. */
 @Deprecated(
-  "There are no jvm modifiers applicable to parameters in Kotlin",
+  "There are no jvm modifiers applicable to parameters in Kotlin. This function will be removed in Kavi 3.0.",
   ReplaceWith(""),
   level = DeprecationLevel.ERROR,
 )

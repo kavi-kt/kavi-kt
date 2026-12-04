@@ -577,9 +577,7 @@ class KaviTest {
   @Test
   fun nullableTypes() {
     val list =
-      (LIST.copy(nullable = true) as ClassName)
-        .parameterizedBy(INT.copy(nullable = true))
-        .copy(nullable = true)
+      LIST.copy(nullable = true).parameterizedBy(INT.copy(nullable = true)).copy(nullable = true)
     assertThat(list.toString()).isEqualTo("kotlin.collections.List<kotlin.Int?>?")
   }
 

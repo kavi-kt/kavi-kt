@@ -72,6 +72,8 @@ class ClassNameTest {
 
   // kmp: this test was extracted: classNameFromClass
 
+  // kmp: this test was extracted: classNameFromClassInDefaultPackage
+
   // kmp: this test was extracted: classNameFromKClass
 
   // kmp: this test was extracted: classNameFromKClassSpecialCases

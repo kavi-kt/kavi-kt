@@ -25,6 +25,7 @@ import kotlin.jvm.JvmStatic
 import kotlin.reflect.KClass
 
 /** A generated function declaration. */
+@Suppress("DEPRECATION")
 @OptIn(ExperimentalKaviApi::class)
 public class FunSpec
 private constructor(
@@ -46,6 +47,7 @@ private constructor(
   override val kdoc: CodeBlock = builder.kdoc.build()
   public val returnKdoc: CodeBlock = builder.returnKdoc
   public val receiverKdoc: CodeBlock = builder.receiverKdoc
+  public val throwsKdoc: Map<ClassName, CodeBlock> = builder.throwsKdoc.toImmutableMap()
   override val annotations: List<AnnotationSpec> = builder.annotations.toImmutableList()
   public val modifiers: Set<KModifier> = builder.modifiers.toImmutableSet()
   public val typeVariables: List<TypeVariableName> = builder.typeVariables.toImmutableList()
@@ -175,7 +177,17 @@ private constructor(
 
     if (delegateConstructor != null) {
       codeWriter.emitCode(
-        delegateConstructorArguments.joinToCode(prefix = " : $delegateConstructor(", suffix = ")")
+        if (delegateConstructorArguments.none { '\n' in it.toString() }) {
+          delegateConstructorArguments.joinToCode(prefix = " : $delegateConstructor(", suffix = ")")
+        } else {
+          delegateConstructorArguments.joinToCode(
+            prefix = " : $delegateConstructor(\n⇥",
+            separator = "\n",
+            suffix = "\n⇤)",
+          ) { argument ->
+            CodeBlock.of("%L,", argument.trimTrailingNewLine())
+          }
+        }
       )
     }
   }
@@ -212,6 +224,17 @@ private constructor(
           newLineAdded = true
         }
         add("@return %L", returnKdoc.ensureEndsWithNewLine())
+      }
+      throwsKdoc.forEach { (throwable, kdoc) ->
+        if (!newLineAdded && isNotEmpty) {
+          add("\n")
+          newLineAdded = true
+        }
+        if (kdoc.isNotEmpty()) {
+          add("@throws %T %L", throwable, kdoc.ensureEndsWithNewLine())
+        } else {
+          add("@throws %T\n", throwable)
+        }
       }
       build()
     }
@@ -296,6 +319,7 @@ private constructor(
     builder.kdoc.add(kdoc)
     builder.returnKdoc = returnKdoc
     builder.receiverKdoc = receiverKdoc
+    builder.throwsKdoc += throwsKdoc
     builder.annotations += annotations
     builder.modifiers += modifiers
     builder.typeVariables += typeVariables
@@ -322,6 +346,7 @@ private constructor(
     CodeBlockHolder.Builder<Builder> {
     internal var returnKdoc = CodeBlock.EMPTY
     internal var receiverKdoc = CodeBlock.EMPTY
+    internal val throwsKdoc = mutableMapOf<ClassName, CodeBlock>()
     internal var receiverType: TypeName? = null
     internal var returnType: TypeName = UNIT
     internal var delegateConstructor: String? = null
@@ -335,7 +360,12 @@ private constructor(
     override val tags: MutableMap<KClass<*>, Any> = mutableMapOf()
     override val originatingElements: MutableList<OriginatingElement> = mutableListOf()
 
-    @ExperimentalKaviApi override val contextReceiverTypes: MutableList<TypeName> = mutableListOf()
+    @Deprecated(
+      message =
+        "Context receivers have been superseded by context parameters. Use ContextParameterizable.Builder.contextParameters instead. This property will be removed in Kavi 3.0."
+    )
+    @ExperimentalKaviApi
+    override val contextReceiverTypes: MutableList<TypeName> = mutableListOf()
 
     @ExperimentalKaviApi
     override val contextParameters: MutableList<ContextParameter> = mutableListOf()
@@ -356,6 +386,10 @@ private constructor(
       typeVariables += typeVariable
     }
 
+    @Deprecated(
+      message =
+        "Context receivers have been superseded by context parameters. Use contextParameters() instead. This function will be removed in Kavi 3.0."
+    )
     @ExperimentalKaviApi
     override fun contextReceivers(receiverTypes: Iterable<TypeName>): Builder = apply {
       check(!name.isConstructor) { "constructors cannot have context receivers" }
@@ -389,6 +423,22 @@ private constructor(
       this.returnType = returnType
       this.returnKdoc = kdoc
     }
+
+    /**
+     * Adds a `@throws` tag for [throwable] to this function's KDoc. Calling this again with the
+     * same [throwable] replaces its [kdoc].
+     *
+     * This only affects the KDoc. Use [addAnnotation] to add a [Throws] annotation.
+     */
+    @JvmOverloads
+    public fun addThrowsKdoc(throwable: ClassName, kdoc: CodeBlock = CodeBlock.EMPTY): Builder =
+      apply {
+        require(!throwable.isNullable) { "throwable type $throwable cannot be nullable" }
+        throwsKdoc[throwable] = kdoc
+      }
+
+    public fun addThrowsKdoc(throwable: ClassName, kdoc: String, vararg args: Any): Builder =
+      addThrowsKdoc(throwable, CodeBlock.of(kdoc, *args))
 
     public fun addParameters(parameterSpecs: Iterable<ParameterSpec>): Builder = apply {
       for (parameterSpec in parameterSpecs) {

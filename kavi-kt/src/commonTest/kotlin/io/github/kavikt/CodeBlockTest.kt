@@ -261,14 +261,12 @@ class CodeBlockTest {
     assertThat(typeBlock.toString()).isEqualTo("kotlin.String?")
 
     val list =
-      (LIST.copy(nullable = true) as ClassName)
-        .parameterizedBy(INT.copy(nullable = true))
-        .copy(nullable = true)
+      LIST.copy(nullable = true).parameterizedBy(INT.copy(nullable = true)).copy(nullable = true)
     val listBlock = CodeBlock.of("%T", list)
     assertThat(listBlock.toString()).isEqualTo("kotlin.collections.List<kotlin.Int?>?")
 
     val map =
-      (MAP.copy(nullable = true) as ClassName)
+      MAP.copy(nullable = true)
         .parameterizedBy(STRING.copy(nullable = true), list)
         .copy(nullable = true)
     val mapBlock = CodeBlock.of("%T", map)
@@ -563,6 +561,28 @@ class CodeBlockTest {
         |  }
         |}
         |"""
+          .trimMargin()
+      )
+  }
+
+  @Test
+  fun ensureEndsWithNewLineDoesNotChangeStringLiteralArg() {
+    val codeBlock = CodeBlock.of("val a = %S", "taco")
+
+    assertThat(codeBlock.ensureEndsWithNewLine().toString()).isEqualTo("val a = \"taco\"\n")
+  }
+
+  @Test
+  fun trimTrailingNewLineDoesNotChangeStringLiteralArg() {
+    val codeBlock = CodeBlock.of("val a = %S", "taco\n")
+
+    assertThat(codeBlock.trimTrailingNewLine().toString())
+      .isEqualTo(
+        """
+        |val a = ""${'"'}
+        ||taco
+        ||""${'"'}.trimMargin()
+        """
           .trimMargin()
       )
   }

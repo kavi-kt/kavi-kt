@@ -51,6 +51,20 @@ public fun FunSpec.Builder.returns(
   vararg args: Any,
 ): FunSpec.Builder = returns(returnType.asTypeName(), CodeBlock.of(kdoc, args))
 
+/** Adds a `@throws` tag for `throwable` to this builder's KDoc, with optional `kdoc`. */
+@JvmOverloads
+public fun FunSpec.Builder.addThrowsKdoc(
+  throwable: KClass<out Throwable>,
+  kdoc: CodeBlock = CodeBlock.EMPTY,
+): FunSpec.Builder = addThrowsKdoc(throwable.asClassName(), kdoc)
+
+/** Adds a `@throws` tag for `throwable` to this builder's KDoc, with a formatted `kdoc`. */
+public fun FunSpec.Builder.addThrowsKdoc(
+  throwable: KClass<out Throwable>,
+  kdoc: String,
+  vararg args: Any,
+): FunSpec.Builder = addThrowsKdoc(throwable.asClassName(), CodeBlock.of(kdoc, *args))
+
 /** Adds a parameter of the given `type` to this builder. */
 public fun FunSpec.Builder.addParameter(
   name: String,
