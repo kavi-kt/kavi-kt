@@ -26,8 +26,6 @@ import kotlin.test.Test
 
 @OptIn(ExperimentalKaviApi::class)
 class PropertySpecJvmTest {
-  annotation class TestAnnotation
-
   @Test
   fun generalBuilderEqualityTest() {
     val originatingElement = FakeElement()
@@ -77,52 +75,6 @@ class PropertySpecJvmTest {
         """
         |private val <T, R : kotlin.Any> java.util.function.Function<T, R>.`property`: kotlin.String where T : java.io.Serializable, T : kotlin.Cloneable
         |  get() = ""
-        |"""
-          .trimMargin()
-      )
-  }
-
-  @OptIn(DelicateKaviApi::class)
-  @Test
-  fun annotatedValWithContextReceiver() {
-    val propertySpec =
-      PropertySpec.builder("foo", INT)
-        .mutable(false)
-        .addAnnotation(AnnotationSpec.get(TestAnnotation()))
-        .contextReceivers(STRING)
-        .getter(FunSpec.getterBuilder().addStatement("return length").build())
-        .build()
-
-    assertThat(propertySpec.toString())
-      .isEqualTo(
-        """
-        |context(kotlin.String)
-        |@io.github.kavikt.PropertySpecJvmTest.TestAnnotation
-        |val foo: kotlin.Int
-        |  get() = length
-        |"""
-          .trimMargin()
-      )
-  }
-
-  @OptIn(DelicateKaviApi::class)
-  @Test
-  fun annotatedValWithContextParameter() {
-    val propertySpec =
-      PropertySpec.builder("foo", INT)
-        .mutable(false)
-        .addAnnotation(AnnotationSpec.get(TestAnnotation()))
-        .contextParameter("str", STRING)
-        .getter(FunSpec.getterBuilder().addStatement("return str.length").build())
-        .build()
-
-    assertThat(propertySpec.toString())
-      .isEqualTo(
-        """
-        |context(str: kotlin.String)
-        |@io.github.kavikt.PropertySpecJvmTest.TestAnnotation
-        |val foo: kotlin.Int
-        |  get() = str.length
         |"""
           .trimMargin()
       )

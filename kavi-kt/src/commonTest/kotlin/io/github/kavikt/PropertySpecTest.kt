@@ -672,7 +672,33 @@ class PropertySpecTest {
       )
   }
 
-  // kmp: this test was extracted: annotatedValWithContextReceiver
+  @OptIn(DelicateKaviApi::class)
+  @Test
+  fun annotatedValWithContextReceiver() {
+    val propertySpec =
+      PropertySpec.builder("foo", INT)
+        .mutable(false)
+        .addAnnotation(
+          AnnotationSpec.builder(
+              ClassName("io.github.kavikt", "PropertySpecTest", "TestAnnotation")
+            )
+            .build()
+        )
+        .contextReceivers(STRING)
+        .getter(FunSpec.getterBuilder().addStatement("return length").build())
+        .build()
+
+    assertThat(propertySpec.toString())
+      .isEqualTo(
+        """
+        |context(kotlin.String)
+        |@io.github.kavikt.PropertySpecTest.TestAnnotation
+        |val foo: kotlin.Int
+        |  get() = length
+        |"""
+          .trimMargin()
+      )
+  }
 
   @Test
   fun varWithContextParameter() {
@@ -723,7 +749,33 @@ class PropertySpecTest {
       )
   }
 
-  // kmp: this test was extracted: annotatedValWithContextParameter
+  @OptIn(DelicateKaviApi::class)
+  @Test
+  fun annotatedValWithContextParameter() {
+    val propertySpec =
+      PropertySpec.builder("foo", INT)
+        .mutable(false)
+        .addAnnotation(
+          AnnotationSpec.builder(
+              ClassName("io.github.kavikt", "PropertySpecTest", "TestAnnotation")
+            )
+            .build()
+        )
+        .contextParameter("str", STRING)
+        .getter(FunSpec.getterBuilder().addStatement("return str.length").build())
+        .build()
+
+    assertThat(propertySpec.toString())
+      .isEqualTo(
+        """
+        |context(str: kotlin.String)
+        |@io.github.kavikt.PropertySpecTest.TestAnnotation
+        |val foo: kotlin.Int
+        |  get() = str.length
+        |"""
+          .trimMargin()
+      )
+  }
 
   @Test
   fun valWithMultipleContextParameters() {

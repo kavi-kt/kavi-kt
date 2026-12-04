@@ -44,40 +44,4 @@ class LambdaTypeNameJvmTest {
         "(@io.github.kavikt.LambdaTypeNameJvmTest.HasSomeAnnotation kotlin.Int).() -> kotlin.Unit"
       )
   }
-
-  @Test
-  fun functionWithAnnotatedContextReceiver() {
-    val annotatedType =
-      STRING.copy(annotations = listOf(AnnotationSpec.get(FunSpecTest.TestAnnotation())))
-    val typeName =
-      LambdaTypeName.get(
-        Int::class.asTypeName(),
-        listOf(),
-        Unit::class.asTypeName(),
-        listOf(annotatedType),
-      )
-
-    assertThat(typeName.toString())
-      .isEqualTo(
-        "context(@io.github.kavikt.FunSpecTest.TestAnnotation kotlin.String) kotlin.Int.() -> kotlin.Unit"
-      )
-  }
-
-  @Test
-  fun functionWithAnnotatedContextParameter() {
-    val annotatedType =
-      STRING.copy(annotations = listOf(AnnotationSpec.get(FunSpecTest.TestAnnotation())))
-    val typeName =
-      LambdaTypeName.get(
-        Int::class.asTypeName(),
-        listOf(),
-        Unit::class.asTypeName(),
-        contextParameters = listOf(annotatedType),
-      )
-
-    assertThat(typeName.toString())
-      .isEqualTo(
-        "context(@io.github.kavikt.FunSpecTest.TestAnnotation kotlin.String) kotlin.Int.() -> kotlin.Unit"
-      )
-  }
 }
